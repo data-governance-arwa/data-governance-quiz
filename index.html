@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>اختبار تفاعلي: حوكمة البيانات وحماية الخصوصية</title>
+  <style>
+    /* إعادة ضبط أساسية متوافقة مع جميع المتصفحات */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Tahoma, Arial, 'Segoe UI', sans-serif;
+      background-color: #f4f7f9;
+      color: #1e293b;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* الشريط العلوي للخصوصية */
+    .privacy-bar {
+      background-color: #0b2b40;
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: bold;
+      border-bottom: 3px solid #0e5a6d;
+      line-height: 1.6;
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* ترويسة الوزارة */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding: 0 4px;
+    }
+
+    .brand-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background-color: #0e5a6d;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(14, 90, 109, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #0b2b40;
+      line-height: 1.4;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .brand-badge {
+      background-color: #e6eff2;
+      color: #0e5a6d;
+      border: 1px solid #b8d3dc;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    /* البطاقة الرئيسية */
+    .card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(11, 43, 64, 0.08);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+
+    /* شريط التقدم */
+    .progress-wrap {
+      display: none;
+      background-color: #e6eff2;
+      padding: 14px 20px;
+      border-bottom: 1px solid #d5e4ea;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: bold;
+      color: #0b2b40;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: #cbdce3;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 11%;
+      background-color: #0e5a6d;
+      border-radius: 10px;
+      transition: width 0.3s ease;
+    }
+
+    /* الشاشات */
+    .screen {
+      padding: 28px 22px;
+    }
+
+    #quiz-screen,
+    #result-screen {
+      display: none;
+    }
+
+    /* شاشة البداية */
+    .start-center {
+      text-align: center;
+    }
+
+    .hero-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      background-color: #e6eff2;
+      color: #0e5a6d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #c6dce4;
+    }
+
+    h1.main-title {
+      font-size: 22px;
+      color: #0b2b40;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .intro-text {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 20px;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* صندوق الاعتماد الرسمي للمدرسة والمنسقة والمديرة (3 أسطر مستقلة ومتمركزة) */
+    .credit-box {
+      background-color: #e6eff2;
+      border: 1px solid #b8d3dc;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin: 18px auto 22px;
+      font-size: 14px;
+      color: #0b2b40;
+      text-align: center;
+      line-height: 1.9;
+    }
+
+    .credit-box strong {
+      color: #0e5a6d;
+    }
+
+    /* الأزرار */
+    .btn {
+      display: inline-block;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 28px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: #0e5a6d;
+      color: #ffffff;
+      width: 100%;
+      max-width: 300px;
+      box-shadow: 0 4px 12px rgba(14, 90, 109, 0.25);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:active {
+      background-color: #0b2b40;
+    }
+
+    .btn-secondary {
+      background-color: #e6eff2;
+      color: #0b2b40;
+      border: 1px solid #b8d3dc;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:active {
+      background-color: #d3e3e9;
+    }
+
+    /* شاشة الأسئلة */
+    .policy-badge {
+      display: inline-block;
+      background-color: #e6eff2;
+      color: #0e5a6d;
+      border: 1px solid #b8d3dc;
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: 17px;
+      font-weight: bold;
+      color: #0b2b40;
+      margin-bottom: 18px;
+      line-height: 1.65;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background-color: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      line-height: 1.55;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #0e5a6d;
+      background-color: #f4f7f9;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background-color: #e6eff2;
+      color: #0e5a6d;
+      border: 1px solid #b8d3dc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .opt-text {
+      flex: 1;
+    }
+
+    .opt-mark {
+      font-weight: bold;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      border-color: #059669;
+      background-color: #ecfdf5;
+      color: #064e3b;
+      font-weight: bold;
+    }
+
+    .option-btn.correct .opt-key {
+      background-color: #059669;
+      color: #ffffff;
+      border-color: #059669;
+    }
+
+    .option-btn.wrong {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+      color: #7f1d1d;
+      font-weight: bold;
+    }
+
+    .option-btn.wrong .opt-key {
+      background-color: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.55;
+    }
+
+    /* صندوق التفسير الفوري */
+    .explanation-box {
+      display: none;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .explanation-box.correct-box {
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .explanation-box.wrong-box {
+      background-color: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+    }
+
+    .explanation-title {
+      font-weight: bold;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    #next-btn {
+      display: none;
+    }
+
+    /* شاشة النتيجة */
+    .result-center {
+      text-align: center;
+    }
+
+    .score-circle {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 128px;
+      height: 128px;
+      background-color: #e6eff2;
+      border: 4px solid #0e5a6d;
+      border-radius: 50%;
+      margin: 14px auto;
+    }
+
+    .score-num {
+      font-size: 38px;
+      font-weight: bold;
+      color: #0b2b40;
+      line-height: 1.1;
+    }
+
+    .score-total {
+      font-size: 15px;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .tier-badge {
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 20px;
+      font-size: 15px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .tier-high {
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+
+    .tier-mid {
+      background-color: #e6eff2;
+      color: #0e5a6d;
+    }
+
+    .tier-low {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+
+    .result-msg {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 18px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .actions-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* ملخص مراجعة الإجابات */
+    #review-section {
+      display: none;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+      text-align: right;
+    }
+
+    .review-heading {
+      font-size: 16px;
+      font-weight: bold;
+      color: #0b2b40;
+      margin-bottom: 12px;
+    }
+
+    .review-item {
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .review-item.r-ok {
+      background-color: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .review-item.r-no {
+      background-color: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .review-q {
+      font-weight: bold;
+      color: #0b2b40;
+      margin-bottom: 6px;
+    }
+
+    /* التذييل (3 أسطر مستقلة ومتمركزة) */
+    footer {
+      text-align: center;
+      padding: 18px 16px 24px;
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.85;
+    }
+
+    footer strong {
+      color: #0b2b40;
+    }
+
+    .footer-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    @media (max-width: 480px) {
+      .brand-badge {
+        display: none;
+      }
+      .screen {
+        padding: 22px 16px;
+      }
+      h1.main-title {
+        font-size: 19px;
+      }
+      .question-text {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. الشريط العلوي للخصوصية -->
+  <div class="privacy-bar">
+    🔒 لا يجمع هذا الاختبار أي بيانات شخصية أو أسماء أو بريد إلكتروني، والنتيجة للعرض والتوعية فقط.
+  </div>
+
+  <div class="container">
+    <!-- 2. ترويسة وزارة التعليم -->
+    <div class="brand-header">
+      <div class="brand-info">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">وزارة التعليم • سفراء ثقافة البيانات</div>
+          <div class="brand-sub">مبادرة توعوية في سياسات حوكمة البيانات</div>
+        </div>
+      </div>
+      <div class="brand-badge">9 مواقف عملية</div>
+    </div>
+
+    <!-- البطاقة الرئيسية -->
+    <div class="card">
+
+      <!-- شريط التقدم أثناء الاختبار -->
+      <div id="progress-wrap" class="progress-wrap">
+        <div class="progress-meta">
+          <span id="question-counter">1 من 9</span>
+          <span id="progress-percent">11%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- 3. شاشة البداية -->
+      <div id="start-screen" class="screen start-center">
+        <div class="hero-icon" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+            <rect x="9" y="3" width="6" height="4" rx="1"></rect>
+            <path d="M9 12h6"></path>
+            <path d="M9 16h6"></path>
+          </svg>
+        </div>
+        <h1 class="main-title">اختبار تفاعلي: حوكمة البيانات وحماية الخصوصية</h1>
+        <p class="intro-text">
+          اختبر فهمك لسياسات حوكمة البيانات من خلال 9 مواقف عملية واقعية من بيئة العمل اليومية، مع تفسير فوري يوضح سبب صحة كل إجابة والسياسة المرجعية المرتبطة بها.
+        </p>
+
+        <!-- صندوق البيانات بـ 3 أسطر مستقلة ومتمركزة -->
+        <div class="credit-box">
+          <div><strong>المدرسة:</strong> الثانوية الثالثة بحائل</div>
+          <div><strong>المنسقة:</strong> <span style="white-space:nowrap;">أروى الحميان</span></div>
+          <div><strong>مديرة المدرسة:</strong> <span style="white-space:nowrap;">هياء الجاسر</span></div>
+        </div>
+
+        <button id="start-btn" type="button" class="btn btn-primary" onclick="startQuiz()">ابدأ الاختبار الآن</button>
+      </div>
+
+      <!-- 4. شاشة الأسئلة -->
+      <div id="quiz-screen" class="screen">
+        <div id="policy-badge" class="policy-badge"></div>
+        <div id="question-text" class="question-text"></div>
+        <div id="options-list" class="options-list"></div>
+
+        <div id="explanation-box" class="explanation-box">
+          <div id="explanation-title" class="explanation-title"></div>
+          <div id="explanation-body"></div>
+        </div>
+
+        <div class="nav-row">
+          <button id="next-btn" type="button" class="btn btn-primary" onclick="nextQuestion()">السؤال التالي</button>
+        </div>
+      </div>
+
+      <!-- 6. شاشة النتيجة النهائية -->
+      <div id="result-screen" class="screen result-center">
+        <h2 style="color: #0b2b40; font-size: 22px; margin-bottom: 6px;">نتيجتك النهائية</h2>
+        <div class="score-circle">
+          <span id="final-score" class="score-num">0</span>
+          <span class="score-total">من 9</span>
+        </div>
+        <div>
+          <span id="tier-badge" class="tier-badge"></span>
+        </div>
+        <p id="result-msg" class="result-msg"></p>
+
+        <!-- صندوق البيانات بـ 3 أسطر مستقلة ومتمركزة -->
+        <div class="credit-box">
+          <div><strong>المدرسة:</strong> الثانوية الثالثة بحائل</div>
+          <div><strong>المنسقة:</strong> <span style="white-space:nowrap;">أروى الحميان</span></div>
+          <div><strong>مديرة المدرسة:</strong> <span style="white-space:nowrap;">هياء الجاسر</span></div>
+        </div>
+
+        <div class="actions-group">
+          <button id="review-toggle-btn" type="button" class="btn btn-secondary" onclick="toggleReview()">مراجعة الإجابات والتفسيرات</button>
+          <button type="button" class="btn btn-primary" onclick="startQuiz()">إعادة الاختبار</button>
+        </div>
+
+        <div id="review-section">
+          <div class="review-heading">ملخص الإجابات والتفسيرات</div>
+          <div id="review-list"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 7. التذييل بـ 3 أسطر مستقلة ومتمركزة -->
+    <footer>
+      <div><strong>المدرسة:</strong> الثانوية الثالثة بحائل</div>
+      <div><strong>المنسقة:</strong> <span style="white-space:nowrap;">أروى الحميان</span></div>
+      <div><strong>مديرة المدرسة:</strong> <span style="white-space:nowrap;">هياء الجاسر</span></div>
+      <div class="footer-note">يعمل الاختبار محلياً بالكامل دون حفظ أو إرسال أي بيانات شخصية</div>
+    </footer>
+  </div>
+
+  <script>
+    // المواقف العملية الـ 9 المعتمدة
+    var questions = [
+      {
+        policy: "حماية البيانات الشخصية / الحد الأدنى",
+        question: "1. تقرير الحضور للعرض الإداري: طلب زميل إحصاءً عن حضور ورشة افتراضية؛ أيهما يلبي الغرض؟",
+        options: [
+          { key: "أ", text: "كشف بالأسماء وأرقام الهوية", ok: false },
+          { key: "ب", text: "إجمالي الحضور والنسب المئوية فقط", ok: true },
+          { key: "ج", text: "قائمة الحضور مرفقةً بصور الشاشة", ok: false }
+        ],
+        explanation: "تطبيق مبدأ الحد الأدنى من البيانات يقتضي الاكتفاء بالإجماليات متى ما حققت الهدف دون كشف هويات الأفراد."
+      },
+      {
+        policy: "تصنيف البيانات / الإفصاح المصرح به",
+        question: "2. مراجعة البريد قبل الإرسال: أعدّت «نورة» (اسم افتراضي) كشفاً إحصائياً وأضافت بريداً خارجياً عن طريق الخطأ؛ ما الإجراء الصحيح؟",
+        options: [
+          { key: "أ", text: "إرسال الرسالة ثم التنبيه لاحقاً", ok: false },
+          { key: "ب", text: "حذف العنوان غير المخوّل والتحقق من الصلاحيات قبل الإرسال", ok: true },
+          { key: "ج", text: "ضغط الملف بكلمة مرور وإرساله للجميع", ok: false }
+        ],
+        explanation: "مراجعة المستلمين وحذف غير المخوّلين يمنع الإفصاح غير المصرح به للبيانات."
+      },
+      {
+        policy: "حماية البيانات الشخصية",
+        question: "3. مشاركة الشاشة في اجتماع: أثناء عرض مؤشر عبر منصة افتراضية ظهرت إشعارات جانبية؛ ماذا تفعل؟",
+        options: [
+          { key: "أ", text: "تجاهلها وإكمال العرض", ok: false },
+          { key: "ب", text: "إيقاف المشاركة فوراً ثم مشاركة نافذة العرض فقط", ok: true },
+          { key: "ج", text: "تصغير النافذة مع إبقاء الشاشة كاملة", ok: false }
+        ],
+        explanation: "إيقاف البث يمنع استمرار ظهور نوافذ أو بيانات لا يقتضي الاجتماع الاطلاع عليها."
+      },
+      {
+        policy: "البيانات المفتوحة وحرية المعلومات",
+        question: "4. الفرق بين الإتاحة والطلب: يريد موظف نشر مجموعة بيانات إحصائية عامة؛ ما الفرق الأساسي؟",
+        options: [
+          { key: "أ", text: "البيانات المفتوحة تُنشر للاستفادة العامة وفق الضوابط، وطلب المعلومة له مسار نظامي", ok: true },
+          { key: "ب", text: "لا يوجد فرق بينهما", ok: false },
+          { key: "ج", text: "البيانات المفتوحة تشمل السجلات الشخصية", ok: false }
+        ],
+        explanation: "التفريق بين البيانات المفتوحة وحرية المعلومات يضمن استخدام القنوات المعتمدة لكل مسار."
+      },
+      {
+        policy: "حماية البيانات الشخصية / ضوابط المحتوى",
+        question: "5. إعداد عرض تدريبي: عند صياغة مثال تطبيقي عن السجلات داخل عرض توعوي، ما المسموح؟",
+        options: [
+          { key: "أ", text: "أسماء وأرقام موظفين افتراضية", ok: true },
+          { key: "ب", text: "لقطة حقيقية من نظام داخلي بعد طمس جزء منها", ok: false },
+          { key: "ج", text: "بيانات طلاب فعلية من العام الماضي", ok: false }
+        ],
+        explanation: "تُمنع البيانات أو الصور الحقيقية للمنسوبين والطلبة ولقطات الأنظمة في المنتجات التوعوية."
+      },
+      {
+        policy: "مشاركة البيانات",
+        question: "6. استقبال طلب بيانات: وصلك طلب بيانات من جهة داخلية عبر قناة غير معتمدة؛ كيف تتصرف؟",
+        options: [
+          { key: "أ", text: "تزويدها بالملف لتسريع العمل", ok: false },
+          { key: "ب", text: "توجيه الطلب إلى القنوات والإجراءات المعتمدة", ok: true },
+          { key: "ج", text: "نشر الملف على مساحة مشتركة مفتوحة", ok: false }
+        ],
+        explanation: "مشاركة البيانات تتم عبر القنوات المعتمدة لضمان التتبع والصلاحية."
+      },
+      {
+        policy: "تصنيف البيانات",
+        question: "7. تحديد مستوى التصنيف: قبل حفظ ملف عمل أو مشاركته، ما أول خطوة؟",
+        options: [
+          { key: "أ", text: "تحديد مستوى التصنيف والالتزام بطريقة التعامل الخاصة به", ok: true },
+          { key: "ب", text: "الاعتماد على حجم الملف", ok: false },
+          { key: "ج", text: "تسميته بتاريخ اليوم فقط", ok: false }
+        ],
+        explanation: "يرتبط أسلوب الحماية والنشر بمستوى تصنيف البيانات المعتمد."
+      },
+      {
+        policy: "حقوق صاحب البيانات والحد الأدنى",
+        question: "8. إعداد الاختبار التفاعلي نفسه: ما الضابط الواجب تفعيله في إعدادات أداة الاختبار؟",
+        options: [
+          { key: "أ", text: "جعل البريد الإلكتروني والاسم حقلاً إجبارياً", ok: false },
+          { key: "ب", text: "تعطيل جمع البيانات الشخصية والاكتفاء بالنتيجة والتفسير", ok: true },
+          { key: "ج", text: "طلب رقم الجوال لإرسال الشهادة", ok: false }
+        ],
+        explanation: "تشترط الفرصة بناء الاختبار دون جمع بيانات شخصية من المشاركين."
+      },
+      {
+        policy: "حوكمة البيانات / الدقة والمرجعية",
+        question: "9. تجهيز حزمة التسليم: ما الذي يضمن قبول الاختبار وعدم إعادته للمراجعة؟",
+        options: [
+          { key: "أ", text: "إرفاق المرجع ورقم البند وبيانات البطاقة مع رابط مختبر", ok: true },
+          { key: "ب", text: "إرسال رابط الاختبار فقط دون مرجع", ok: false },
+          { key: "ج", text: "الاكتفاء بملخص شفهي للمنسق", ok: false }
+        ],
+        explanation: "اكتمال حزمة التسليم وإسناد المعلومات للسياسة شرط أساسي لمراجعة الجودة والاعتماد."
+      }
+    ];
+
+    var currentIndex = 0;
+    var score = 0;
+    var hasAnswered = false;
+    var answersLog = [];
+
+    function startQuiz() {
+      currentIndex = 0;
+      score = 0;
+      answersLog = [];
+
+      document.getElementById('start-screen').style.display = 'none';
+      document.getElementById('result-screen').style.display = 'none';
+      document.getElementById('review-section').style.display = 'none';
+      document.getElementById('review-toggle-btn').innerHTML = 'مراجعة الإجابات والتفسيرات';
+
+      document.getElementById('progress-wrap').style.display = 'block';
+      document.getElementById('quiz-screen').style.display = 'block';
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      hasAnswered = false;
+      var q = questions[currentIndex];
+      var total = questions.length;
+      var pct = Math.round(((currentIndex + 1) / total) * 100);
+
+      document.getElementById('question-counter').innerHTML = (currentIndex + 1) + ' من ' + total;
+      document.getElementById('progress-percent').innerHTML = pct + '%';
+      document.getElementById('progress-fill').style.width = pct + '%';
+
+      document.getElementById('policy-badge').innerHTML = q.policy;
+      document.getElementById('question-text').innerHTML = q.question;
+
+      var expBox = document.getElementById('explanation-box');
+      expBox.style.display = 'none';
+      expBox.className = 'explanation-box';
+
+      var nextBtn = document.getElementById('next-btn');
+      nextBtn.style.display = 'none';
+      nextBtn.innerHTML = (currentIndex === total - 1) ? 'عرض النتيجة' : 'السؤال التالي';
+
+      var list = document.getElementById('options-list');
+      list.innerHTML = '';
+
+      for (var i = 0; i < q.options.length; i++) {
+        (function (optIndex) {
+          var opt = q.options[optIndex];
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.onclick = function () {
+            selectOption(optIndex);
+          };
+
+          var keySpan = document.createElement('span');
+          keySpan.className = 'opt-key';
+          keySpan.innerHTML = opt.key;
+
+          var textSpan = document.createElement('span');
+          textSpan.className = 'opt-text';
+          textSpan.innerHTML = opt.text;
+
+          var markSpan = document.createElement('span');
+          markSpan.className = 'opt-mark';
+
+          btn.appendChild(keySpan);
+          btn.appendChild(textSpan);
+          btn.appendChild(markSpan);
+          list.appendChild(btn);
+        })(i);
+      }
+    }
+
+    function selectOption(selectedIndex) {
+      if (hasAnswered) return;
+      hasAnswered = true;
+
+      var q = questions[currentIndex];
+      var isCorrect = q.options[selectedIndex].ok;
+
+      if (isCorrect) {
+        score++;
+      }
+
+      answersLog.push({
+        q: q,
+        chosenIndex: selectedIndex,
+        isCorrect: isCorrect
+      });
+
+      var buttons = document.getElementById('options-list').getElementsByTagName('button');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].disabled = true;
+        var mark = buttons[i].getElementsByClassName('opt-mark')[0];
+
+        if (q.options[i].ok) {
+          buttons[i].className = 'option-btn correct';
+          mark.innerHTML = '&#10003;';
+        } else if (i === selectedIndex && !q.options[i].ok) {
+          buttons[i].className = 'option-btn wrong';
+          mark.innerHTML = '&#10005;';
+        } else {
+          buttons[i].className = 'option-btn dimmed';
+        }
+      }
+
+      var expBox = document.getElementById('explanation-box');
+      var expTitle = document.getElementById('explanation-title');
+      var expBody = document.getElementById('explanation-body');
+
+      expBox.className = isCorrect ? 'explanation-box correct-box' : 'explanation-box wrong-box';
+      expTitle.innerHTML = isCorrect ? 'إجابة صحيحة' : 'إجابة غير صحيحة';
+      expBody.innerHTML = q.explanation + '<br><strong>السياسة المرجعية:</strong> ' + q.policy;
+      expBox.style.display = 'block';
+
+      document.getElementById('next-btn').style.display = 'inline-block';
+    }
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      document.getElementById('quiz-screen').style.display = 'none';
+      document.getElementById('progress-wrap').style.display = 'none';
+      document.getElementById('result-screen').style.display = 'block';
+
+      document.getElementById('final-score').innerHTML = score;
+
+      var tierBadge = document.getElementById('tier-badge');
+      var msg = document.getElementById('result-msg');
+
+      if (score >= 8) {
+        tierBadge.className = 'tier-badge tier-high';
+        tierBadge.innerHTML = 'ممتاز';
+        msg.innerHTML = 'أحسنت! وعيك بسياسات حوكمة البيانات وحماية الخصوصية متميز. استمر في تطبيق هذه الممارسات اليومية ومشاركتها مع زملائك.';
+      } else if (score >= 5) {
+        tierBadge.className = 'tier-badge tier-mid';
+        tierBadge.innerHTML = 'جيد جداً';
+        msg.innerHTML = 'عمل رائع! لديك فهم جيد للضوابط الأساسية. يمكنك مراجعة التفسيرات في الأسئلة التي أخطأت فيها لتعزيز دقة تطبيق السياسة.';
+      } else {
+        tierBadge.className = 'tier-badge tier-low';
+        tierBadge.innerHTML = 'بداية موفقة';
+        msg.innerHTML = 'بداية جيدة! ننصحك بإعادة المحاولة وقراءة التفسير المرفق لكل موقف، والرجوع إلى وثيقة سياسات حوكمة البيانات على بوابة الوزارة.';
+      }
+
+      buildReview();
+    }
+
+    function buildReview() {
+      var list = document.getElementById('review-list');
+      list.innerHTML = '';
+
+      for (var i = 0; i < answersLog.length; i++) {
+        var entry = answersLog[i];
+        var q = entry.q;
+        var chosenOpt = q.options[entry.chosenIndex];
+        var correctOpt = null;
+        for (var j = 0; j < q.options.length; j++) {
+          if (q.options[j].ok) {
+            correctOpt = q.options[j];
+            break;
+          }
+        }
+
+        var item = document.createElement('div');
+        item.className = entry.isCorrect ? 'review-item r-ok' : 'review-item r-no';
+
+        var html = '<div class="review-q">' + q.question + '</div>';
+        html += '<div><strong>إجابتك:</strong> (' + chosenOpt.key + ') ' + chosenOpt.text + (entry.isCorrect ? ' &#10003;' : ' &#10005;') + '</div>';
+        if (!entry.isCorrect && correctOpt) {
+          html += '<div><strong>الإجابة الصحيحة:</strong> (' + correctOpt.key + ') ' + correctOpt.text + '</div>';
+        }
+        html += '<div style="margin-top:4px; color:#334155;"><strong>التفسير:</strong> ' + q.explanation + '</div>';
+
+        item.innerHTML = html;
+        list.appendChild(item);
+      }
+    }
+
+    function toggleReview() {
+      var sec = document.getElementById('review-section');
+      var btn = document.getElementById('review-toggle-btn');
+      if (sec.style.display === 'block') {
+        sec.style.display = 'none';
+        btn.innerHTML = 'مراجعة الإجابات والتفسيرات';
+      } else {
+        sec.style.display = 'block';
+        btn.innerHTML = 'إخفاء ملخص الإجابات';
+      }
+    }
+  </script>
+</body>
+</html>
